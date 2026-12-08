@@ -6,62 +6,71 @@ import (
 
 	"github.com/number571/hidden-lake/build"
 	hlk_client "github.com/number571/hidden-lake/pkg/api/kernel/client"
-	hlf_client "github.com/number571/hidden-lake/pkg/api/services/filesharer/client"
-	hlm_client "github.com/number571/hidden-lake/pkg/api/services/messenger/client"
-	hlp_client "github.com/number571/hidden-lake/pkg/api/services/pinger/client"
+
+	hls_filesharer_client "github.com/number571/hidden-lake/pkg/api/services/filesharer/client"
+	hls_notifier_client "github.com/number571/hidden-lake/pkg/api/services/notifier/client"
+	hls_publisher_client "github.com/number571/hidden-lake/pkg/api/services/publisher/client"
+	"github.com/number571/hidden-lake/pkg/api/services/publisher/client/dto"
 )
 
 var (
-	hlkClient hlk_client.IClient
-	hlmClient hlm_client.IClient
-	hlpClient hlp_client.IClient
-	hlfClient hlf_client.IClient
+	gKernelAddr     = ""
+	gPublisherAddr  = ""
+	gNotifierAddr   = ""
+	gFilesharerAddr = ""
+)
+
+var (
+	hlkClient           hlk_client.IClient
+	hlsPublisherClient  hls_publisher_client.IClient
+	hlsNotifierClient   hls_notifier_client.IClient
+	hlsFilesharerClient hls_filesharer_client.IClient
 )
 
 func init() {
 	kernelAddr := flag.String("kernel", "localhost:9572", "address of the HLK")
 	flag.StringVar(kernelAddr, "k", *kernelAddr, "alias for -kernel")
 
-	messengerAddr := flag.String("messenger", "localhost:9591", "address of the HLS=messenger")
-	flag.StringVar(messengerAddr, "m", *messengerAddr, "alias for -messenger")
+	publisherAddr := flag.String("publisher", "localhost:9551", "address of the HLS=publisher")
+	flag.StringVar(publisherAddr, "p", *publisherAddr, "alias for -publisher")
 
-	pingerAddr := flag.String("pinger", "localhost:9551", "address of the HLS=pinger")
-	flag.StringVar(pingerAddr, "p", *pingerAddr, "alias for -pinger")
+	notifierAddr := flag.String("notifier", "localhost:9591", "address of the HLS=notifier")
+	flag.StringVar(notifierAddr, "n", *notifierAddr, "alias for -notifier")
 
 	filesharerAddr := flag.String("filesharer", "localhost:9541", "address of the HLS=filesharer")
 	flag.StringVar(filesharerAddr, "f", *filesharerAddr, "alias for -filesharer")
 
 	flag.Parse()
-	initClients(*kernelAddr, *messengerAddr, *pingerAddr, *filesharerAddr)
+
+	initClients(*kernelAddr, *publisherAddr, *notifierAddr, *filesharerAddr)
 }
 
-func initClients(kernelAddr, messengerAddr, pingerAddr, filesharerAddr string) {
+func initClients(kernelAddr, publisherAddr, notifierAddr, filesharerAddr string) {
+	gKernelAddr = kernelAddr
 	hlkClient = hlk_client.NewClient(
-		hlk_client.NewBuilder(),
-		hlk_client.NewRequester(
-			kernelAddr,
-			&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
-		),
+		kernelAddr,
+		&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
 	)
 
-	hlmClient = hlm_client.NewClient(
-		hlm_client.NewRequester(
-			messengerAddr,
-			&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
-		),
+	gPublisherAddr = publisherAddr
+	hlsPublisherClient = hls_publisher_client.NewClient(
+		publisherAddr,
+		&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
+		hls_publisher_client.WithPublic(false),
+		hls_publisher_client.WithRemoteType(dto.CRemoteEnabledWithoutWaitResponse), // TODO:
 	)
 
-	hlpClient = hlp_client.NewClient(
-		hlp_client.NewRequester(
-			pingerAddr,
-			&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
-		),
+	gNotifierAddr = notifierAddr
+	hlsNotifierClient = hls_notifier_client.NewClient(
+		notifierAddr,
+		&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
+		hls_notifier_client.WithWaitResponse(true),
 	)
 
-	hlfClient = hlf_client.NewClient(
-		hlf_client.NewRequester(
-			filesharerAddr,
-			&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
-		),
+	gFilesharerAddr = filesharerAddr
+	hlsFilesharerClient = hls_filesharer_client.NewClient(
+		filesharerAddr,
+		&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
+		hls_filesharer_client.WithPublic(false),
 	)
 }

@@ -173,9 +173,9 @@ func initWindowFriends(a fyne.App, w fyne.Window) *fyne.Container {
 			dialog.ShowError(err, w)
 			return
 		}
-		pubKey := scheme.LoadParticipantKey(settings.GetCryptoSchemeType(), inputFriendPKeyEntry.content())
-		if pubKey == nil {
-			dialog.ShowError(errors.New("invalid public key"), w)
+		pubKey, ok := scheme.LoadParticipantKey(settings.GetCryptoSchemeType(), inputFriendPKeyEntry.content())
+		if !ok {
+			dialog.ShowError(errors.New("invalid participant key"), w)
 			return
 		}
 		if err := hlkClient.AddFriend(ctx, aliasName, pubKey); err != nil {
@@ -233,7 +233,7 @@ func initWindowFriends(a fyne.App, w fyne.Window) *fyne.Container {
 			pingButton.OnTapped = func() {
 				go func() {
 					defer fyne.Do(func() { pingButton.Refresh() })
-					if err := hlpClient.PingFriend(context.Background(), friend); err != nil {
+					if err := hlsNotifierClient.SendNotification(context.Background(), friend, []byte{}); err != nil {
 						pingButton.Importance = widget.WarningImportance
 						return
 					}
@@ -442,7 +442,7 @@ func initWindowChatFriend(a fyne.App, w fyne.Window) *fyne.Container {
 				defer reader.Close()
 
 				filename := fmt.Sprintf("%s.%s", filepath.Base(reader.URI().Name()), random.NewRandom().GetString(16))
-				if err := hlfClient.PutLocalFile(context.Background(), friendNameInChat, filename, reader); err != nil {
+				if err := hlsFilesharerClient.PutLocalFile(context.Background(), friendNameInChat, filename, reader); err != nil {
 					dialog.ShowError(err, w)
 					return
 				}
@@ -606,7 +606,7 @@ func (e *pubKeyEntry) TypedShortcut(shortcut fyne.Shortcut) {
 			e.SetText("got error from HLK")
 			return
 		}
-		if scheme.LoadParticipantKey(settings.GetCryptoSchemeType(), content) == nil {
+		if _, ok := scheme.LoadParticipantKey(settings.GetCryptoSchemeType(), content); !ok {
 			e.SetText("!invalid participant key!")
 			return
 		}
