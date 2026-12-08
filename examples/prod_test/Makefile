@@ -1,4 +1,4 @@
-ROOPATH=./../../../..
+ROOPATH=./../..
 .PHONY: default copy run clean stop
 default: copy run 
 copy:
@@ -25,7 +25,7 @@ run:
 clean:
 	rm -f ./node1/hlk.db ./node2/hlk.db
 	rm -f ./node1/hlk.key ./node2/hlk.key
-	rm -f ./node1/hls-messenger.db ./node2/hls-messenger.db
+	rm -f ./node1/hls-publisher.db ./node2/hls-publisher.db
 	rm -rf ./node1/hls-filesharer.stg ./node2/hls-filesharer.stg
 stop:
 	docker-compose down 

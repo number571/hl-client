@@ -57,7 +57,7 @@ func initClients(kernelAddr, publisherAddr, notifierAddr, filesharerAddr string)
 		publisherAddr,
 		&http.Client{Timeout: build.GetSettings().GetHttpCallbackTimeout()},
 		hls_publisher_client.WithPublic(false),
-		hls_publisher_client.WithRemoteType(dto.CRemoteEnabledWithoutWaitResponse), // TODO:
+		hls_publisher_client.WithRemoteType(dto.CRemoteEnabledWithoutWaitResponse),
 	)
 
 	gNotifierAddr = notifierAddr

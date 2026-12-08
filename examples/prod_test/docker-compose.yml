@@ -3,7 +3,7 @@ services:
   node1_hlc:
     build:
       context: https://github.com/number571/hidden-lake.git#master
-      dockerfile: cmd/hlc/Dockerfile
+      dockerfile: cmd/hlh/hlh-composite/Dockerfile
     environment:
       - SERVICE_NETWORK=std-external-tcp-cfg0
       - SERVICE_PATH=/hidden-lake/node1
@@ -12,10 +12,12 @@ services:
       - 8551:8551
       - 8591:8591
       - 8541:8541
+    networks:
+      - hidden-lake
   node2_hlc:
     build:
       context: https://github.com/number571/hidden-lake.git#master
-      dockerfile: cmd/hlc/Dockerfile
+      dockerfile: cmd/hlh/hlh-composite/Dockerfile
     environment:
       - SERVICE_NETWORK=std-external-tcp-cfg0
       - SERVICE_PATH=/hidden-lake/node2
@@ -24,3 +26,8 @@ services:
       - 7551:7551
       - 7591:7591
       - 7541:7541
+    networks:
+      - hidden-lake
+networks:
+  hidden-lake:
+    driver: bridge

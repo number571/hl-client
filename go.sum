@@ -55,8 +55,8 @@ github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e h1:fD57ERR4JtEqsWb
 github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e/go.mod h1:zD1mROLANZcx1PVRCS0qkT7pwLkGfwJo4zjcN/Tysno=
 github.com/number571/go-peer v1.7.19 h1:YzoO8lFyhMx45eFX4Yrb6648vwxIKjrrt8pGQeU78Y4=
 github.com/number571/go-peer v1.7.19/go.mod h1:63L0fO24scjHx3WZ5qif7wWsZDl554V/pkt4Q96hI7U=
-github.com/number571/hidden-lake v1.11.3-0.20261208073801-20f521495173 h1:H08RwcCtanWKWw7PK+Xu4lefzJeicAwrcKq86FXSGc4=
-github.com/number571/hidden-lake v1.11.3-0.20261208073801-20f521495173/go.mod h1:UgjQikRAYsqtFDgHIt769U0gE18XbI10N8e2gz4naGE=
+github.com/number571/hidden-lake v1.12.0 h1:UdZ2uGM7Qcb09rkPy3MxSMfcHRv6TU01WTPV8aoUUkM=
+github.com/number571/hidden-lake v1.12.0/go.mod h1:UgjQikRAYsqtFDgHIt769U0gE18XbI10N8e2gz4naGE=
 github.com/pkg/profile v1.7.0 h1:hnbDkaNWPCLMO9wGLdBFTIZvzDrDfBM2072E1S9gJkA=
 github.com/pkg/profile v1.7.0/go.mod h1:8Uer0jas47ZQMJ7VD+OHknK4YDY07LPUC6dEvqDjvNo=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=

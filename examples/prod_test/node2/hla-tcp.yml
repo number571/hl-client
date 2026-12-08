@@ -1,14 +1,10 @@
-settings:
-  message_size_bytes: 8192
-  work_size_bits: 18
-  network_key: std-external-tcp
+settings: {}
 logging:
 - info
 - warn
 - erro
 address:
-  internal: 127.0.0.1:7522
+  external: :7501
+  internal: :7502
 endpoints:
 - 127.0.0.1:7571
-connections:
-- 193.233.18.245:9581

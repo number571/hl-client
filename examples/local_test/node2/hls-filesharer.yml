@@ -1,5 +1,5 @@
 settings:
-  page_offset: 10
+  page_offset: 3
   retry_num: 2
 logging:
 - info
@@ -7,5 +7,5 @@ logging:
 - erro
 address:
   internal: :7541
-  external: 127.0.0.1:7542
+  external: :7542
 connection: 127.0.0.1:7572

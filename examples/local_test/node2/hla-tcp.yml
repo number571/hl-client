@@ -1,10 +1,12 @@
+settings: {}
 logging:
 - info
 - warn
 - erro
 address:
-  internal: 127.0.0.1:7522
+  external: :7501
+  internal: :7502
 endpoints:
 - 127.0.0.1:7571
 connections:
-- hla_tcp:6581
+- hla_tcp:6501

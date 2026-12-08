@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	fyne.io/fyne/v2 v2.7.1
 	github.com/number571/go-peer v1.7.19
-	github.com/number571/hidden-lake v1.11.3-0.20261208073801-20f521495173
+	github.com/number571/hidden-lake v1.12.0
 )
 
 require (

@@ -227,7 +227,7 @@ func loadMessages(w fyne.Window, friend string) {
 	}
 
 	for ; index < count; index++ {
-		msg, err := hlsPublisherClient.LoadMessageFromBoxByEnum(ctx, friend, index)
+		msg, err := hlsPublisherClientLocal.LoadMessageFromBoxByEnum(ctx, friend, index)
 		if err != nil {
 			dialog.ShowError(err, w)
 			return

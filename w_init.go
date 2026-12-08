@@ -64,12 +64,12 @@ func initWindowAbout(a fyne.App, w fyne.Window) *fyne.Container {
 		),
 		container.NewGridWithColumns(
 			2,
-			widget.NewLabel("HLS=pinger"),
+			widget.NewLabel("HLS=notifier"),
 			widget.NewLabel(""),
 		),
 		container.NewGridWithColumns(
 			2,
-			widget.NewLabel("HLS=messenger"),
+			widget.NewLabel("HLS=publisher"),
 			widget.NewLabel(""),
 		),
 		container.NewGridWithColumns(

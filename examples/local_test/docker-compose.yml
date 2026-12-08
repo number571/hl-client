@@ -11,7 +11,7 @@ services:
   node1_hlc:
     build:
       context: https://github.com/number571/hidden-lake.git#master
-      dockerfile: cmd/hlc/Dockerfile
+      dockerfile: cmd/hlh/hlh-composite/Dockerfile
     environment:
       - SERVICE_PATH=/hidden-lake/node1
     ports:
@@ -24,7 +24,7 @@ services:
   node2_hlc:
     build:
       context: https://github.com/number571/hidden-lake.git#master
-      dockerfile: cmd/hlc/Dockerfile
+      dockerfile: cmd/hlh/hlh-composite/Dockerfile
     environment:
       - SERVICE_PATH=/hidden-lake/node2
     ports:

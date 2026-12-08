@@ -10,11 +10,11 @@ $ go install github.com/number571/hl-client@latest
 
 ## How it works
 
-The `Hidden Lake Client` connects to four Hidden Lake services: HLK (kernel), HLS=pinger, HLS=messenger, HLS=filesharer. 
+The `Hidden Lake Client` connects to four Hidden Lake services: HLK (kernel), HLS=notifier, HLS=publisher, HLS=filesharer. 
 
 - To edit connections / friends lists, used API of the `HLK`
-- To ping a friend, used API of the `HLS=pinger`
-- To send a text message, used API of the `HLS=messenger `
+- To ping a friend, used API of the `HLS=notifier`
+- To send a text message, used API of the `HLS=publisher `
 - To send a file, used API of the `HLS=messenger + HLS=filesharer`
 
 ### About file transfer
@@ -31,10 +31,10 @@ The `Hidden Lake Client` connects to four Hidden Lake services: HLK (kernel), HL
 ## Running options
 
 ```bash 
-$ hl-client -k {{HLK-address}} -p {{HLS=pinger-address}} -m {{HLS=messenger-address}} -f {{HLS=filesharer-address}}
+$ hl-client -k {{HLK-address}} -n {{HLS=notifier-address}} -m {{HLS=publisher-address}} -f {{HLS=filesharer-address}}
 # [-k, --kernel]     = address of the HLK internal address (default localhost:9572)
-# [-p, --pinger]     = address of the HLS=pinger internal address (default localhost:9551)
-# [-m, --messenger]  = address of the HLS=messenger internal address (default localhost:9591)
+# [-n, --notifier]   = address of the HLS=notifier internal address (default localhost:9591)
+# [-p, --publisher]  = address of the HLS=publisher internal address (default localhost:9551)
 # [-f, --filesharer] = address of the HLS=filesharer internal address (default localhost:9541)
 ```
 
